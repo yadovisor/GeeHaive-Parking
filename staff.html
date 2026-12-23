@@ -125,6 +125,30 @@
     border-radius:50%;animation:spin .8s linear infinite}
   .ov p{margin-top:16px;font-size:14px;font-weight:700;color:var(--ink)}
   @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ===== 背景写真（2026/12）=====
+     写真は同じフォルダの parking-bg.jpg。読めないときは濃いグレーになるだけで、操作には影響しない。
+     background-attachment:fixed は iPad で効かないため、固定の下敷き（body::before）に置く。 */
+  :root{--brand:#F19603}
+  html{background:#25282D}
+  body{background:transparent;min-height:100vh;padding:20px 16px 40px}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(20,23,28,.74) 0,rgba(20,23,28,.36) 260px,rgba(20,23,28,.46) 100%),
+      url("parking-bg.jpg") 36% 50%/cover no-repeat #25282D}
+  .wrap{max-width:680px}
+  h1{color:#fff;font-size:22px;line-height:1.35;border:none;border-left:5px solid var(--brand);padding:0 0 0 12px;margin:0 0 14px}
+  h1 span:last-child{display:block;margin:2px 0 0;font-size:13px;color:rgba(255,255,255,.86)}
+  h1 #cfg-facility{font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+  .bar{background:rgba(20,23,28,.6);border:none;border-radius:6px;color:#fff;margin-bottom:14px}
+  .panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .tabs{border-bottom:1px solid var(--line)}
+  .tabs button{background:transparent;margin-bottom:-1px}
+  .btn,input,textarea,.acts button,.counts button,.nav button,.cell,.go,.sum,.msg,
+  .md .btns button,.chg .btns button,.chg .past{border-radius:6px}
+  .card{border-radius:8px}
+  .md .box,.chg .box{border-radius:12px}
+  @media (max-width:480px){ body{padding:14px 10px 28px} .panel{padding:14px 12px} h1{font-size:19px} }
+  @media print{ body::before{display:none} h1{color:#000} h1 span:last-child{color:#000} .panel{box-shadow:none} }
 </style>
 </head>
 <body>
@@ -161,6 +185,7 @@
   <div class="bar">フロント専用の画面です。お客様には共有しないでください。</div>
   <h1><span id="cfg-facility"></span> 駐車場<span>フロント操作</span></h1>
 
+  <div class="panel">
   <!-- 合言葉 -->
   <section id="gate" hidden>
     <div class="row">
@@ -223,6 +248,7 @@
 
     <p class="foot"><a href="#" id="logout">合言葉を入れ直す</a></p>
   </section>
+  </div>
 </div>
 
 <script>
